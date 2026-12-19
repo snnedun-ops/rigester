@@ -53,7 +53,7 @@ class ProbeService : Binder() {
         record("VOICE_RECOGNITION(6)", 6, 16000, sb)
         sb.appendLine()
         sb.appendLine("— تزریق صدا به خط (یک بوق ۱ ثانیه‌ای؛ طرف مقابل باید بشنود) —")
-        inject("USAGE_CALL_ASSISTANT", AudioAttributes.USAGE_CALL_ASSISTANT, sb)
+                inject("USAGE_CALL_ASSISTANT(17)", 17, sb)
         inject("USAGE_VOICE_COMMUNICATION", AudioAttributes.USAGE_VOICE_COMMUNICATION, sb)
         return sb.toString()
     }
