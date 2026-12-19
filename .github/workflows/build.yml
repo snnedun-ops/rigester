@@ -19,7 +19,14 @@ jobs:
         with:
           gradle-version: 8.9
 
-      - run: gradle assembleDebug --no-daemon
+           - name: Build (با تکرار خودکار)
+        run: |
+          for i in 1 2 3 4; do
+            gradle assembleDebug --no-daemon && exit 0
+            echo "تلاش $i ناموفق بود؛ ۹۰ ثانیه صبر و تکرار"
+            sleep 90
+          done
+          exit 1
 
       - uses: actions/upload-artifact@v4
         with:
