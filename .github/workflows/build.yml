@@ -18,8 +18,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: 8.9
-
-           - name: Build (با تکرار خودکار)
+      - name: Build (با تکرار خودکار)
         run: |
           for i in 1 2 3 4; do
             gradle assembleDebug --no-daemon && exit 0
